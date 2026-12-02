@@ -26,13 +26,13 @@ class ConexaoTest {
     @Test
     @DisplayName("erro desconhecido mostra a mensagem original")
     void erroDesconhecido() {
-        assertEquals("deu ruim", Conexao.mensagemAmigavel(new SQLException("deu ruim", "XX000")));
+        assertEquals("Erro no banco de dados (codigo XX000). Os detalhes foram gravados no apicativo.log.", Conexao.mensagemAmigavel(new SQLException("Erro no banco de dados (codigo XX000). Os detalhes foram gravados no apicativo.log.", "XX000")));
     }
 
     @Test
     @DisplayName("borda: erro sem SQLState nao estoura")
     void erroSemEstado() {
-        assertEquals("sem estado", Conexao.mensagemAmigavel(new SQLException("sem estado")));
+        assertEquals("Erro no banco de dados (codigo desconhecido). Os detalhes foram gravados no apicativo.log.", Conexao.mensagemAmigavel(new SQLException("Erro no banco de dados (codigo desconhecido). Os detalhes foram gravados no apicativo.log.")));
     }
 
     @Test

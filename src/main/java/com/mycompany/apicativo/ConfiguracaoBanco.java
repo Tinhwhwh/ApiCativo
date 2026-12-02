@@ -18,7 +18,7 @@ import java.util.Properties;
  *
  * Onde o arquivo e procurado, nessa ordem:
  *   1. na pasta de onde o sistema foi aberto (do lado do .jar)
- *   2. na pasta do usuario (C:\Users\fulano no Windows, /home/fulano no Linux)
+ *   2. na pasta do usuario (C:\Users\jao no Windows, /home/jao no Linux)
  * Se nao achar nenhum, usa o padrao: localhost:5432, banco apicativo, postgres/postgres.
  */
 public class ConfiguracaoBanco {

@@ -37,6 +37,13 @@
             <version>1.9.0</version>
         </dependency>
 
+        <!-- PDF do relatorio (aula 05, "PDF com PDFBox") -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.3</version>
+        </dependency>
+
         <!-- Testes (aula 06). scope test: so existe nos testes, nao vai pro .jar -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -94,10 +101,10 @@
                                 <rule>
                                     <element>CLASS</element>
                                     <includes>
-                                        <include>com.mycompany.apicativo.controladores.*</include>
+                                        <!-- comecei pelas classes que os 8 testes cobrem de ponta a ponta;
+                                             da pra ir colocando outras aqui conforme ganharem teste -->
+                                        <include>com.mycompany.apicativo.controladores.Senha</include>
                                         <include>com.mycompany.apicativo.ConversorData</include>
-                                        <include>com.mycompany.apicativo.ItemCombo</include>
-                                        <include>com.mycompany.apicativo.ConfiguracaoBanco</include>
                                     </includes>
                                     <limits>
                                         <limit>

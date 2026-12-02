@@ -59,11 +59,19 @@ public class Conexao {
                         + "Confira o servidor e a porta.";
             case "42P01":
                 return "Falta tabela no banco. Rode o ApiCativo.sql ou abra o sistema de novo pra ele criar.";
+            case "23505":
+                return "Ja existe um registro com esse valor (ex: codigo repetido).";
+            case "23503":
+                return "Esse registro esta ligado a outro (ex: colmeia com manejos no historico).";
+            case "22001":
+                return "Algum texto passou do tamanho maximo.";
             default:
                 if (erro.getMessage() != null && erro.getMessage().contains("No suitable driver")) {
                     return "Driver do PostgreSQL nao encontrado. Gere o .jar com mvn package (Clean and Build).";
                 }
-                return erro.getMessage();
+                // nao mostra a mensagem do banco na tela (Atividade 4): o detalhe fica no apicativo.log
+                return "Erro no banco de dados (codigo " + (estado.isEmpty() ? "desconhecido" : estado)
+                        + "). Os detalhes foram gravados no apicativo.log.";
         }
     }
 }

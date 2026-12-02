@@ -1,6 +1,5 @@
 package com.mycompany.apicativo;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import java.io.IOException;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
@@ -9,7 +8,8 @@ import javax.swing.SwingUtilities;
 public class Apicativo {
 
     public static void main(String[] args) {
-        FlatDarkLaf.setup();
+        // FlatLaf escuro (ver Estilo.java)
+        Estilo.configurarTema();
         SwingUtilities.invokeLater(Apicativo::iniciar);
     }
 

@@ -8,3 +8,6 @@ nbproject/private/
 .vscode/
 apicativo.properties
 
+
+# PDFs gerados pelo botao de relatorio
+relatorios/

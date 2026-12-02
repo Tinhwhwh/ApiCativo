@@ -6,7 +6,7 @@ O ApiCativo é um sistema pra ajudar no dia a dia de uma fazenda de abelhas. A i
 
 O que dá pra fazer
 
-Pra entrar no sistema é preciso fazer login. A partir daí dá pra cadastrar, editar, listar e excluir técnicos, setores (as localizações dos apiários), colmeias e os tipos de manejo. No histórico fica registrado qual manejo foi feito em qual colmeia, por qual técnico e em que data. Também tem um relatório com um resumo das colmeias e do último manejo de cada uma.
+Pra entrar no sistema é preciso fazer login. A partir daí dá pra cadastrar, editar, listar e excluir técnicos, setores (as localizações dos apiários), colmeias e os tipos de manejo. No histórico fica registrado qual manejo foi feito em qual colmeia, por qual técnico e em que data. A tela principal é um painel com os números do apiário, as colmeias que precisam de atenção e os últimos manejos. O botão de relatório gera um PDF e salva na pasta relatorios, do lado do programa.
 
 Com o que foi feito
 
@@ -50,24 +50,60 @@ Pra levar pra outro computador é só copiar esse arquivo. O outro computador pr
 
 O .jar também sai pronto na CI: no GitHub, aba Actions, abre a última execução verde e baixa o apicativo-jar em Artifacts.
 
+Relatório em PDF
+
+O botão Gerar relatório (PDF) monta uma lista simples com:
+
+resumo (colmeias, quantas estão ativas, setores, técnicos e manejos dos últimos 30 dias)
+colmeias por status e por estilo de caixa
+colmeias que precisam de atenção: ativas que nunca tiveram manejo ou estão há mais de 30 dias sem
+cada setor com quantas colmeias tem, quantas ativas, quantos manejos e a data do último
+a situação de cada colmeia (caixa, instalação, quantos manejos, último manejo e dias sem manejo)
+manejos por técnico e por tipo de manejo
+os 15 últimos manejos com as observações
+
+O arquivo é salvo como relatorio_ano-mes-dia_hora-minuto-segundo.pdf, então um nunca apaga o outro. A pasta relatorios é criada na pasta de onde o sistema foi aberto: do lado do apicativo.jar, ou na pasta do projeto quando roda pelo NetBeans. Se não der pra criar ali, vai pra C:\Users\seu-usuario\ApiCativo\relatorios.
+
+O PDF é montado com o PDFBox (relatorio/RelatorioPdf.java), escrevendo linha por linha, do jeito "PDF na mão" da aula 05. As contas ficam em relatorio/Relatorio.java, separadas do banco e da tela, por isso dá pra testar sem banco (RelatorioTest).
+
+Visual
+
+O tema é o FlatLaf escuro, configurado em Estilo.java. As telas feitas no editor do NetBeans continuam com o .form: elas só chamam Estilo.aplicar(this) no construtor. A TelaPrincipal é feita na mão, sem .form.
+
 Testes
 
 Os testes ficam em src/test/java e usam JUnit 5:
 
 mvn test
 
-Tem dois tipos:
+São 8 testes, de dois tipos:
 
-unitários, que não usam banco: login (ControlaUsuario), hash da senha, datas (ConversorData), combos (ItemCombo), configuração do banco e leitura do script
-integração, que testam os DAOs no PostgreSQL de verdade, num banco separado chamado apicativo_teste. O banco de verdade nunca entra nos testes. Cada teste roda numa transação e dá rollback no final, então o banco de teste volta do jeito que estava
+unitários, que não usam banco: hash da senha (SenhaTest), datas (ConversorDataTest), login com um DAO falso (ControlaUsuarioTest) e o alerta de colmeia sem manejo do relatório (RelatorioTest)
+integração, que testa o ColmeiaDAO no PostgreSQL de verdade, num banco separado chamado apicativo_teste. O banco de verdade nunca entra nos testes. O teste roda numa transação e dá rollback no final, então o banco de teste volta do jeito que estava
 
-O apicativo_teste é criado sozinho. Se o PostgreSQL estiver desligado, os testes de integração aparecem como pulados (skipped) em vez de quebrar o build. Se a senha do seu PostgreSQL não for postgres, dá pra trocar pelas variáveis de ambiente APICATIVO_TESTE_SENHA (e _HOST, _PORTA, _BANCO, _USUARIO).
+O apicativo_teste é criado sozinho. Se o PostgreSQL estiver desligado, o teste de integração aparece como pulados (skipped) em vez de quebrar o build. Se a senha do seu PostgreSQL não for postgres, dá pra trocar pelas variáveis de ambiente APICATIVO_TESTE_SENHA (e _HOST, _PORTA, _BANCO, _USUARIO).
 
 Cobertura
 
 mvn verify
 
-roda os testes e gera o relatório do JaCoCo em target/site/jacoco/index.html. As classes de regra (controladores, ConversorData, ItemCombo e ConfiguracaoBanco) precisam ter pelo menos 70% das linhas cobertas, senão o build falha. As telas ficam fora da conta.
+roda os testes e gera o relatório do JaCoCo em target/site/jacoco/index.html. As classes Senha e ConversorData precisam ter pelo menos 70% das linhas cobertas, senão o build falha. Comecei por elas porque os testes passam por quase todas as linhas delas; as outras aparecem no relatório e entram na regra conforme ganharem teste.
+
+Segurança (SQL Injection)
+
+Todas as consultas usam PreparedStatement com ? e set...() para os valores (ficam todas nos DAOs, em src/main/java/.../dao). Na busca por nome/código, o % do LIKE vai no valor, não no SQL. O único SQL montado com + é o CREATE DATABASE do InstaladorBanco, porque nome de banco não aceita ?. Ali o nome passa antes por uma lista de caracteres permitidos (só letras, números e _), no ConfiguracaoBanco.isNomeDeBancoValido.
+
+As telas não mostram a mensagem de erro do banco: aparece um texto simples (ex: "Já existe um registro com esse valor") e o detalhe vai pro arquivo apicativo.log, na pasta do usuário (ver Erros.java).
+
+Pra usar um usuário do banco com menos permissão do que o postgres, crie ele no psql depois que o sistema já criou o banco na primeira vez:
+
+CREATE USER apicativo_app WITH PASSWORD 'troque-esta-senha';
+GRANT CONNECT ON DATABASE apicativo TO apicativo_app;
+GRANT USAGE ON SCHEMA public TO apicativo_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO apicativo_app;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO apicativo_app;
+
+e troque o usuario e a senha no apicativo.properties.
 
 CI
 

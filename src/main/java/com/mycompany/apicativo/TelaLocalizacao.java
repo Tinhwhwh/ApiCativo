@@ -34,6 +34,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
         tabela.setModel(modelo);
         listar();
         atualizarBotoes();
+        Estilo.aplicar(this); // visual do sistema (ver Estilo.java)
     }
 
     /**
@@ -271,7 +272,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
             limpar();
             listar();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao salvar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao salvar: " + Erros.paraTela(e));
         }
     }
 
@@ -306,7 +307,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
             limpar();
             listar();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao editar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao editar: " + Erros.paraTela(e));
         }
     }
 
@@ -327,7 +328,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
                 limpar();
                 listar();
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(null, "Nao foi possivel excluir, pode ter colmeias nesse setor.\n" + e.getMessage());
+                JOptionPane.showMessageDialog(null, "Nao foi possivel excluir, pode ter colmeias nesse setor.\n" + Erros.paraTela(e));
             }
         }
     }
@@ -351,7 +352,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
                 atualizarBotoes();
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao buscar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao buscar: " + Erros.paraTela(e));
         }
     }
 
@@ -359,7 +360,7 @@ public class TelaLocalizacao extends javax.swing.JFrame {
         try {
             preencherTabela(localizacaoDAO.listarTodos());
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao listar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao listar: " + Erros.paraTela(e));
         }
     }
 

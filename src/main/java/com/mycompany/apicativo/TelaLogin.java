@@ -129,7 +129,7 @@ public class TelaLogin extends javax.swing.JFrame {
             return;
         }
 
-        TelaPrincipal telaPrincipal = new TelaPrincipal();
+        TelaPrincipal telaPrincipal = new TelaPrincipal(usuario);
         telaPrincipal.setVisible(true);
         dispose();
     }

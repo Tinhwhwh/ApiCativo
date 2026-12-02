@@ -50,6 +50,7 @@ public class TelaHistorico extends javax.swing.JFrame {
         carregarColmeiasManejosETecnicos();
         listar();
         atualizarBotoes();
+        Estilo.aplicar(this); // visual do sistema (ver Estilo.java)
     }
 
     /**
@@ -343,7 +344,7 @@ public class TelaHistorico extends javax.swing.JFrame {
                 cmbTecnico.addItem(ItemCombo.montar(tecnico.getId(), tecnico.getNome()));
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao carregar dados: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar dados: " + Erros.paraTela(e));
         }
     }
 
@@ -370,7 +371,7 @@ public class TelaHistorico extends javax.swing.JFrame {
             limpar();
             listar();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao salvar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao salvar: " + Erros.paraTela(e));
         }
     }
 
@@ -410,7 +411,7 @@ public class TelaHistorico extends javax.swing.JFrame {
             limpar();
             listar();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao editar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao editar: " + Erros.paraTela(e));
         }
     }
 
@@ -431,7 +432,7 @@ public class TelaHistorico extends javax.swing.JFrame {
                 limpar();
                 listar();
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(null, "Erro ao excluir: " + e.getMessage());
+                JOptionPane.showMessageDialog(null, "Erro ao excluir: " + Erros.paraTela(e));
             }
         }
     }
@@ -444,7 +445,7 @@ public class TelaHistorico extends javax.swing.JFrame {
         try {
             preencherTabela(historicoDAO.listarPorColmeia(idColmeia));
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao listar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao listar: " + Erros.paraTela(e));
         }
     }
 
@@ -456,7 +457,7 @@ public class TelaHistorico extends javax.swing.JFrame {
         try {
             preencherTabela(historicoDAO.listarPorTecnico(idTecnico));
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao listar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao listar: " + Erros.paraTela(e));
         }
     }
 
@@ -464,7 +465,7 @@ public class TelaHistorico extends javax.swing.JFrame {
         try {
             preencherTabela(historicoDAO.listarTodos());
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Erro ao listar: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao listar: " + Erros.paraTela(e));
         }
     }
 
